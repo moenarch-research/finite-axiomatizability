@@ -1,0 +1,26 @@
+name = "FiniteAxiomatizability"
+version = "0.1.0"
+description = "Independence and finite axiomatizability in first-order model theory"
+keywords = ["logic", "model theory", "compactness", "axiomatizability"]
+homepage = "https://github.com/moenarch-research/finite-axiomatizability"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["FiniteAxiomatizability"]
+testDriver = "FiniteAxiomatizabilityTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FiniteAxiomatizability"
+
+[[lean_lib]]
+name = "FiniteAxiomatizabilityTest"
+globs = ["FiniteAxiomatizabilityTest.+"]
