@@ -4,6 +4,8 @@
 
 Independence and finite axiomatisability in first-order model theory, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/finite-axiomatizability/)** · [all definitions and theorems](https://moenarch-research.github.io/finite-axiomatizability/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -56,6 +58,15 @@ The language of groups is defined here, because Mathlib has none. For orders, ri
 That every theory, countable or not, is equivalent to an independent set of axioms is a theorem of Reznikoff. Only the countable case is proved here.
 
 Also not covered: incompleteness and undecidability, and theories that are not finitely axiomatisable for proof-theoretic reasons, such as Peano arithmetic and set theory.
+
+## Related work
+
+* Mathlib’s `ModelTheory` contains the foundations used here, listed under Scope.
+* [FormalizedFormalLogic/Foundation](https://github.com/FormalizedFormalLogic/Foundation) shows with countermodels that axioms of the weak arithmetic R₀ are independent. [FormalizedFormalLogic/AlphaCentauri](https://github.com/FormalizedFormalLogic/AlphaCentauri) proves that arithmetic with induction for open formulas is not finitely axiomatisable.
+* [VladimirReshetnikov/ProveIt](https://github.com/VladimirReshetnikov/ProveIt) reduces the statement that Peano arithmetic is not finitely axiomatisable to one about its finite parts.
+* [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) proves that classical mereology has no first-order axioms.
+
+These projects are about arithmetic or a single theory. This library is about the general method by compactness and its use for orders, groups, fields and graphs.
 
 ## Checks
 
