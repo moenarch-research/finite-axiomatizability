@@ -51,10 +51,12 @@ variable {L : Language.{u, v}} {T T' : L.Theory} {φ : L.Sentence}
 /-- The theory is equivalent to a finite one. -/
 def FinitelyAxiomatizable (T : L.Theory) : Prop := ∃ T' : L.Theory, T'.Finite ∧ Equivalent T T'
 
+/-- Of two equivalent theories, one is finitely axiomatizable iff the other is. -/
 theorem Equivalent.finitelyAxiomatizable_iff (h : Equivalent T T') :
     FinitelyAxiomatizable T ↔ FinitelyAxiomatizable T' :=
   exists_congr fun _ => and_congr_right fun _ => ⟨h.symm.trans, h.trans⟩
 
+/-- A finite theory is finitely axiomatizable. -/
 theorem finitelyAxiomatizable_of_finite (h : T.Finite) : FinitelyAxiomatizable T := ⟨T, h, .refl T⟩
 
 /-- If a finite theory follows from `T`, then it already follows from finitely many members of `T`.
@@ -86,6 +88,7 @@ theorem exists_sentence_of_finite (h : T.Finite) : ∃ φ : L.Sentence, Equivale
     BoundedFormula.realize_iInf, Subtype.forall]
   exact Iff.rfl
 
+/-- A theory is finitely axiomatizable iff it is equivalent to a single sentence. -/
 theorem finitelyAxiomatizable_iff_exists_sentence :
     FinitelyAxiomatizable T ↔ ∃ φ : L.Sentence, Equivalent T {φ} := by
   constructor
@@ -177,6 +180,7 @@ structures are nonempty and belong to the fixed universe `Type w`. -/
 def IsBasicElementary (K : (M : Type w) → [L.Structure M] → Prop) : Prop :=
   ∃ φ : L.Sentence, ∀ (M : Type w) [L.Structure M] [Nonempty M], M ⊨ φ ↔ K M
 
+/-- The models of a sentence form an elementary class. -/
 theorem IsBasicElementary.isElementary {K : (M : Type w) → [L.Structure M] → Prop}
     (h : IsBasicElementary K) : IsElementary K :=
   let ⟨φ, h⟩ := h

@@ -140,6 +140,7 @@ def groupTheory : groupLanguage.Theory := {assocSentence, oneMulSentence, invMul
 /-- The theory of abelian groups. -/
 def abelianTheory : groupLanguage.Theory := insert commSentence groupTheory
 
+/-- Every group is a model of the theory of groups. -/
 theorem model_groupTheory [Group G] : (letI := groupStructure G; G ⊨ groupTheory) := by
   let _ := groupStructure G
   simp only [groupTheory, Theory.model_insert_iff, Theory.model_singleton_iff]
@@ -147,6 +148,7 @@ theorem model_groupTheory [Group G] : (letI := groupStructure G; G ⊨ groupTheo
     simp [Sentence.Realize, Formula.Realize, assocSentence, oneMulSentence, invMulSentence,
       Fin.snoc, mul_assoc]
 
+/-- A group is a model of the theory of abelian groups iff its multiplication is commutative. -/
 theorem model_abelianTheory_iff [Group G] :
     (letI := groupStructure G; G ⊨ abelianTheory) ↔ ∀ x y : G, x * y = y * x := by
   let _ := groupStructure G
@@ -190,11 +192,13 @@ def torsionFreeSentence (n : ℕ) : groupLanguage.Sentence :=
 def divisibleSentence (n : ℕ) : groupLanguage.Sentence :=
   ∀' ∃' (powTerm (&1) (n + 1) =' &0)
 
+/-- The sentence number `n` says that only 1 has the power `n + 1` equal to 1. -/
 theorem realize_torsionFreeSentence [Group G] {n : ℕ} :
     (letI := groupStructure G; G ⊨ torsionFreeSentence n) ↔ ∀ x : G, x ^ (n + 1) = 1 → x = 1 := by
   let _ := groupStructure G
   simp [Sentence.Realize, Formula.Realize, torsionFreeSentence, Fin.snoc]
 
+/-- The sentence number `n` says that everything is a power with the exponent `n + 1`. -/
 theorem realize_divisibleSentence [Group G] {n : ℕ} :
     (letI := groupStructure G; G ⊨ divisibleSentence n) ↔ ∀ x : G, ∃ y : G, y ^ (n + 1) = x := by
   let _ := groupStructure G
@@ -208,6 +212,8 @@ def divisible (T : groupLanguage.Theory) : groupLanguage.Theory := T ∪ range d
 
 variable {T : groupLanguage.Theory}
 
+/-- A group is a model of `torsionFree T` iff it is a model of `T` and only 1 has a power equal to
+1, except for the power 0. -/
 theorem model_torsionFree_iff [Group G] : (letI := groupStructure G; G ⊨ torsionFree T) ↔
     (letI := groupStructure G; G ⊨ T) ∧ ∀ (x : G) (n : ℕ), n ≠ 0 → x ^ n = 1 → x = 1 := by
   let _ := groupStructure G
@@ -217,6 +223,8 @@ theorem model_torsionFree_iff [Group G] : (letI := groupStructure G; G ⊨ torsi
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   exact h m x
 
+/-- A group is a model of `divisible T` iff it is a model of `T` and every element has an `n`-th
+root for each `n ≠ 0`. -/
 theorem model_divisible_iff [Group G] : (letI := groupStructure G; G ⊨ divisible T) ↔
     (letI := groupStructure G; G ⊨ T) ∧ ∀ (x : G) (n : ℕ), n ≠ 0 → ∃ y : G, y ^ n = x := by
   let _ := groupStructure G
@@ -265,9 +273,11 @@ of groups and for the theory of abelian groups. -/
 def HoldsInCyclicGroups (T : groupLanguage.Theory) : Prop :=
   ∀ p, p.Prime → (letI := groupStructure (Multiplicative (ZMod p)); Multiplicative (ZMod p) ⊨ T)
 
+/-- The cyclic groups of prime order are models of the theory of groups. -/
 theorem holdsInCyclicGroups_groupTheory : HoldsInCyclicGroups groupTheory :=
   fun _ _ => model_groupTheory
 
+/-- The cyclic groups of prime order are models of the theory of abelian groups. -/
 theorem holdsInCyclicGroups_abelianTheory : HoldsInCyclicGroups abelianTheory :=
   fun _ _ => model_abelianTheory_iff.2 mul_comm
 
