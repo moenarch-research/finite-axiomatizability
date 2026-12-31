@@ -122,6 +122,7 @@ theorem exists_not_wellFounded_model
 def ltFormula : Language.order.Formula (Fin 2) :=
   Term.lt (Term.var (.inl 0)) (Term.var (.inl 1))
 
+/-- In a preorder the formula `ltFormula` defines the strict order. -/
 theorem relOf_ltFormula {M : Type*} [Preorder M] [Language.order.Structure M]
     [Language.order.OrderedStructure M] {x y : M} : relOf ltFormula M x y ↔ x < y := by
   simp [relOf, ltFormula, Formula.Realize, Term.realize_lt]

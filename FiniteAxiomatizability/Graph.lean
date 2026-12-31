@@ -88,6 +88,8 @@ noncomputable def walkFormula (n : ℕ) : Language.graph.Formula (Fin 2) :=
         Formula.iInf fun i : Fin n =>
           adj.formula₂ (Term.var (.inr i.castSucc)) (Term.var (.inr i.succ)))
 
+/-- `walkFormula n` is true of two vertices iff a walk of length `n` leads from the first to the
+second. -/
 theorem realize_walkFormula {x : Fin 2 → V} :
     (letI := G.structure; (walkFormula n).Realize x) ↔ ∃ p : G.Walk (x 0) (x 1), p.length = n := by
   let _ := G.structure
@@ -151,6 +153,7 @@ theorem not_exists_theory_connected : ¬ ∃ T : Language.graph.Theory,
 noncomputable def noOddWalk (n : ℕ) : Language.graph.Sentence :=
   Formula.iAlls (Fin 1) ((walkFormula (2 * n + 1)).relabel fun _ => Sum.inr 0).not
 
+/-- `noOddWalk n` is true in a graph iff no closed walk has the length `2 n + 1`. -/
 theorem realize_noOddWalk : (letI := G.structure; V ⊨ noOddWalk n) ↔
     ∀ (x : V) (p : G.Walk x x), p.length ≠ 2 * n + 1 := by
   let _ := G.structure

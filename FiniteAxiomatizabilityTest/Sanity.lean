@@ -155,6 +155,13 @@ example : ¬ (letI : groupLanguage.Structure Bool :=
   have h2 := h1 false
   exact Bool.noConfusion (h2 : true = false)
 
+/-- The cyclic groups of prime order satisfy the axioms of groups. They do not satisfy the axioms
+for divisible groups, because `1` is not twice an element modulo 2. -/
+example : HoldsInCyclicGroups groupTheory ∧ ¬ HoldsInCyclicGroups (divisible groupTheory) := by
+  refine ⟨holdsInCyclicGroups_groupTheory, fun h => ?_⟩
+  obtain ⟨y, hy⟩ := (model_divisible_iff.1 (h 2 Nat.prime_two)).2 (.ofAdd 1) 2 two_ne_zero
+  revert y; decide
+
 /-- Torsion groups and other groups. -/
 example : IsMulTorsion (Multiplicative (ZMod 5)) ∧ ¬ IsMulTorsion (Multiplicative ℤ) := by
   have : Fact (Nat.Prime 5) := ⟨by decide⟩

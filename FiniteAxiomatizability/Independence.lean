@@ -54,16 +54,20 @@ def Entails (T T' : L.Theory) : Prop := ∀ φ ∈ T', T ⊨ᵇ φ
 /-- Two theories are equivalent if each one has the members of the other as consequences. -/
 def Equivalent (T T' : L.Theory) : Prop := Entails T T' ∧ Entails T' T
 
+/-- If `T` entails `T'`, every model of `T` is a model of `T'`. -/
 theorem Entails.model (h : Entails T T') (M : Type*) [L.Structure M] [Nonempty M] (hM : M ⊨ T) :
     M ⊨ T' :=
   (model_iff T').2 fun φ hφ => (h φ hφ).realize_sentence M
 
+/-- A theory entails another one iff all its models are models of the other. -/
 theorem entails_iff : Entails T T' ↔ ∀ M : ModelType.{u, v, max u v} T, M ⊨ T' :=
   ⟨fun h M => h.model M inferInstance, fun h φ hφ =>
     models_sentence_iff.2 fun M => (h M).realize_of_mem φ hφ⟩
 
+/-- A theory entails each of its parts. -/
 theorem entails_of_subset (h : T' ⊆ T) : Entails T T' := fun _ hφ => models_sentence_of_mem (h hφ)
 
+/-- Entailment of theories is transitive. -/
 theorem Entails.trans (h : Entails T T') (h' : Entails T' T'') : Entails T T'' :=
   entails_iff.2 fun M => h'.model M (h.model M inferInstance)
 
@@ -90,6 +94,7 @@ theorem model_iff (h : Equivalent T T') (M : Type*) [L.Structure M] [Nonempty M]
     M ⊨ T ↔ M ⊨ T' :=
   ⟨h.1.model M, h.2.model M⟩
 
+/-- Equivalent theories have the same consequences. -/
 theorem models_iff (h : Equivalent T T') : T ⊨ᵇ φ ↔ T' ⊨ᵇ φ := ⟨h.2.models, h.1.models⟩
 
 end Equivalent
@@ -161,6 +166,7 @@ theorem independent_iff_isSatisfiable :
   rw [independent_iff_exists_models, h, h]
   simp only [Sentence.realize_not]
 
+/-- If a sentence is independent of `T`, so is its negation. -/
 theorem Independent.not (h : Independent T φ) : Independent T φ.not := by
   rw [independent_iff_exists_models] at h ⊢
   simpa only [Sentence.realize_not, not_not] using h.symm
